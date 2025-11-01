@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anudeep Foundation Lite</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+    }
+    #name {
+      border: 5px solid #4caf50;
+      border-radius: 10px;
+      background-color: #ffe4e1;
+      color: #b30000;
+      height: 70px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    .logo {
+      position: absolute;
+      left: 20px;
+      height: 50px;
+      width: 50px;
+      border-radius: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      list-style-type: none;
+      padding: 15px 0;
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #00ffcc;
+      font-size: 18px;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffff00;
+      transform: scale(1.1);
+    }
+
+    /* Course Sections */
+    .First, .Second, .Third, .Fourth {
+      border-radius: 10px;
+      padding: 20px;
+      margin: 30px auto;
+      width: 80%;
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .First:hover, .Second:hover, .Third:hover, .Fourth:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .First {
+      background: linear-gradient(135deg, #87cefa, #1e90ff);
+    }
+    .Second {
+      background: linear-gradient(135deg, #8a2be2, #4b0082);
+    }
+    .Third {
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    }
+    .Fourth {
+      background: linear-gradient(135deg, #9acd32, #6b8e23);
+    }
+
+    select {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+      background-color: #fff;
+      color: #333;
+      cursor: pointer;
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #fdfdfd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="name">
+      <img src="Images/anudeeplogo.png" class="logo" />
+      <strong>ANUDEEP FOUNDATION LITE</strong>
+    </h1>
+
+    <nav>
+      <ul>
+        <li><a href="Anudeep.html">Home</a></li>
+        <li><a href="https://www.instagram.com/anudeepfoundation?igsh=MTkwazhzbXJhdWh4ag==">Instagram</a></li>
+        <li><a href="https://www.facebook.com/p/Anudip-foundation-100075719183822/">Facebook</a></li>
+        <li><a href="#">Contacts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="First">
+    <h1>JAVA</h1>
+    <select onchange="openCourse(this)">
+      <option value="">Select Course</option> 
+      <option value="core-java.html">Core Java</option>
+      <option value="advance-java.html">Advanced Java</option>
+      <option value="springboot.html">Spring Boot</option>
+      <option value="hibernate.html">Hibernate</option>
+    </select>
+    <p>
+      At <strong>Anudeep Foundation</strong>, we provide comprehensive training in
+      <strong>Java technologies</strong> — from core programming concepts to
+      advanced frameworks like <strong>Spring Boot</strong> and
+      <strong>Hibernate</strong>. Our goal is to help every learner build strong coding
+      fundamentals and gain the confidence to develop real-world Java applications.
+    </p>
+  </div>
+
+  <div class="Second">
+    <h1>PYTHON</h1>
+    <select onchange="openCourse(this)">
+      <option>Courses</option>
+      <option>Core Python</option>
+      <option>Advanced Python</option>
+      <option>Django</option>
+      <option>Python Frameworks</option>
+    </select>
+    <p>
+      Learn <strong>Python</strong> from basics to advanced concepts with real-time project
+      guidance. From mastering syntax to exploring frameworks like
+      <strong>Django</strong> and <strong>Flask</strong>, we make sure you gain
+      hands-on experience in data handling, automation, and web development.
+    </p>
+  </div>
+
+  <div class="Third">
+    <h1>MySQL</h1>
+    <select onchange="openCourse(this)">
+      <option>Courses</option>
+      <option>MySQL</option>
+      <option>PostgreSQL</option>
+      <option>NoSQL</option>
+      <option>MongoDB</option>
+    </select>
+    <p>
+      Our <strong>Database Management</strong> training covers everything from
+      <strong>SQL fundamentals</strong> to working with <strong>advanced queries</strong> and
+      NoSQL systems like <strong>MongoDB</strong>. We help you learn how to design,
+      manage, and optimize databases for any type of application.
+    </p>
+  </div>
+
+  <div class="Fourth">
+    <h1>Hibernate</h1>
+    <select onchange="openCourse(this)">
+      <option>Courses</option>
+      <option>Core Hibernate</option>
+      <option>Advanced Hibernate</option>
+      <option>Hibernate Framework</option>
+      <option>Hibernate with JDBC</option>
+    </select>
+    <p>
+      Master <strong>Hibernate ORM</strong> and learn how to map Java objects to database tables
+      efficiently. We teach you to integrate Hibernate with Spring Boot and
+      perform CRUD operations seamlessly with minimal SQL.
+    </p>
+  </div>
+
+  <script>
+    function openCourse(element) {
+      const link = element.value;
+      if (link) {
+        window.open(link, "_blank");
+      }
+    }
+  </script>
+</body>
+</html>
