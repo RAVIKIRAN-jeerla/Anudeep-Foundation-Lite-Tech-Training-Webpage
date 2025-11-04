@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Java Online Test</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    #timer {
+      font-size: 1.4rem;
+      color: #ff4d4d;
+      margin-bottom: 20px;
+    }
+    .question-box {
+      background-color: #ffffff;
+      color: #000;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+      width: 70%;
+      margin: 0 auto;
+    }
+    .option {
+      text-align: left;
+      margin: 8px 0;
+      padding: 10px;
+      background-color: #f0f0f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .option:hover {
+      background-color: #dcdcdc;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #203a43;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #2c5364;
+    }
+  </style>
+</head>
+<body>
+  <h1>Core Java Test</h1>
+  <div id="timer">Time left: 10:00</div>
+  <div id="testContainer">
+    <p>Loading questions...</p>
+  </div>
+
+  <script>
+    let questions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let timeLeft = 10 * 60; // 10 minutes
+
+    // Start countdown timer
+    function startTimer() {
+      const timerElement = document.getElementById("timer");
+      const interval = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          finishTest();
+          return;
+        }
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+        if (sec < 10) sec = "0" + sec;
+        timerElement.textContent = `Time left: ${min}:${sec}`;
+        timeLeft--;
+      }, 1000);
+    }
+
+    // Fetch questions from backend
+    async function loadQuestions() {
+      try {
+        const res = await fetch("http://localhost:8080/questions/all");
+        questions = await res.json();
+        if (questions.length === 0) {
+          document.getElementById("testContainer").innerHTML =
+            "<p>No questions available!</p>";
+          return;
+        }
+        startTimer();
+        showQuestion();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("testContainer").innerHTML =
+          "<p style='color:red;'>Error loading questions. Check backend connection.</p>";
+      }
+    }
+
+    // Show question
+    function showQuestion() {
+      const container = document.getElementById("testContainer");
+      const q = questions[currentIndex];
+      container.innerHTML = `
+        <div class="question-box">
+          <h2>Question ${currentIndex + 1} of ${questions.length}</h2>
+          <p>${q.questionText}</p>
+          <div class="option"><input type="radio" name="opt" value="${q.optionA}"> ${q.optionA}</div>
+          <div class="option"><input type="radio" name="opt" value="${q.optionB}"> ${q.optionB}</div>
+          <div class="option"><input type="radio" name="opt" value="${q.optionC}"> ${q.optionC}</div>
+          <div class="option"><input type="radio" name="opt" value="${q.optionD}"> ${q.optionD}</div>
+          <button onclick="nextQuestion()">Next</button>
+        </div>
+      `;
+    }
+
+    // Handle next button click
+    function nextQuestion() {
+      const selected = document.querySelector("input[name='opt']:checked");
+      if (!selected) {
+        alert("Please select an answer before continuing.");
+        return;
+      }
+
+      if (selected.value === questions[currentIndex].correctAnswer) {
+        score++;
+      }
+
+      currentIndex++;
+      if (currentIndex < questions.length) {
+        showQuestion();
+      } else {
+        finishTest();
+      }
+    }
+
+    // Finish test and show score
+    function finishTest() {
+      document.getElementById("testContainer").innerHTML = `
+        <h2>Test Completed!</h2>
+        <p>Your Score: <strong>${score} / ${questions.length}</strong></p>
+        <button onclick="window.close()">Close Test</button>
+      `;
+    }
+
+    // Start test on load
+    window.onload = loadQuestions;
+  </script>
+</body>
+</html>
