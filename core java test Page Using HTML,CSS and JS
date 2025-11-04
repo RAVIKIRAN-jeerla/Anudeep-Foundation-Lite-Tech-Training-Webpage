@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Java</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    header h1 {
+      border: 10px solid green;
+      background-color: #203a43;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 5px;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 2px black;
+    }
+    ul {
+      list-style-type: disc;
+      margin: auto 20px 20px;
+    }
+    body {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+    }
+    div h1 {
+      margin: auto 20px 20px;
+    }
+    .first button {
+      border-radius: 10px;
+      border: 2px solid gray;
+      transform: translateY(-5px);
+      box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+      padding: 10px 15px;
+      margin: 5px;
+    }
+    .first button:hover {
+      color: red;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CORE JAVA</h1>
+  </header>
+
+  <div>
+    <h1>Contents :</h1>
+    <ul>
+      <li>Introduction to Java</li>
+      <li>Basic Java Syntax</li>
+      <li>Control Statements</li>
+      <li>OOPs Concepts</li>
+      <li>Packages and Access Modifiers</li>
+      <li>Arrays and Strings</li>
+      <li>Exception Handling</li>
+      <li>File Handling</li>
+      <li>Multithreading</li>
+      <li>Collections Framework</li>
+      <li>Generics</li>
+      <li>Java I/O Streams</li>
+      <li>JDBC (Java Database Connectivity)</li>
+      <li>Inner Classes</li>
+      <li>Interfaces and Abstract Classes</li>
+      <li>Enum and Wrapper Classes</li>
+      <li>Lambda Expressions (Java 8+)</li>
+      <li>Functional Interfaces</li>
+      <li>Stream API</li>
+      <li>Java Memory Management (Garbage Collection)</li>
+    </ul>
+  </div>
+
+  <div class="first">
+    <h1>Examination :</h1>
+    <button onclick="startTest()">Start Core Java Test</button>
+    <button onclick="">First Test</button>
+    <button class="button2" onclick="openlink('CoreSecondTest.html')">Second Test</button>
+    <button class="button3" onclick="openlink('CoreFinalTest.html')">Final Test</button>
+  </div>
+
+  <script>
+    // Opens test1.html in new tab
+    function startTest() {
+      window.open("test1.html", "_blank");
+    }
+
+    // Opens other test pages
+    function openlink(link) {
+      window.open(link, "_blank");
+    }
+  </script>
+</body>
+</html>
